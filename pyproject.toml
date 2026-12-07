@@ -7,7 +7,7 @@ dependencies = [
     "sudachipy==0.7.0",
     "sudachidict-full==20261015",
     "pillow==13.0.0",
-    "pypdf==7.1.1",
+    "pypdf==7.2.0",
 ]
 
 [dependency-groups]
