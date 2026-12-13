@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -13,6 +14,7 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
@@ -25,6 +27,7 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.packs.PackSelectionScreen;
 import net.minecraft.client.gui.screens.options.LanguageSelectScreen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
+import net.minecraft.client.resources.language.ClientLanguage;
 import net.minecraft.locale.DeprecatedTranslationsInfo;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
@@ -197,8 +200,23 @@ public class LanguagePackClientTest implements FabricClientGameTest {
 	 * {language code: {key: text}} from assets/minecraft/lang/ of the pack, after the game's own change to every language
 	 * it loads (ClientLanguage.loadFrom): keys it no longer uses removed, renamed keys moved to their new names.
 	 */
+	// The key prefixes whose strings a resource pack cannot replace (ClientLanguage.NON_REPLACEABLE_PREFIXES, since
+	// Minecraft 26.4: the warnings about third-party content); none in the versions without the field
+	private static List<String> nonReplaceablePrefixes() {
+		try {
+			Field field = ClientLanguage.class.getDeclaredField("NON_REPLACEABLE_PREFIXES");
+			field.setAccessible(true);
+			return ((Set<?>) field.get(null)).stream().map(String.class::cast).toList();
+		} catch (NoSuchFieldException e) {
+			return List.of();
+		} catch (IllegalAccessException e) {
+			throw new AssertionError("cannot read ClientLanguage.NON_REPLACEABLE_PREFIXES", e);
+		}
+	}
+
 	private static Map<String, Map<String, String>> readLanguages(Path pack, List<String> languages) {
 		Map<String, Map<String, String>> out = new LinkedHashMap<>();
+		List<String> prefixes = nonReplaceablePrefixes();
 		try (ZipFile zip = new ZipFile(pack.toFile())) {
 			for (String code : languages) {
 				ZipEntry entry = zip.getEntry("assets/minecraft/lang/" + code + ".json");
@@ -212,6 +230,8 @@ public class LanguagePackClientTest implements FabricClientGameTest {
 					}
 				}
 				DeprecatedTranslationsInfo.loadFromDefaultResource().applyToMap(strings);
+				// The game keeps its own strings for these keys, so the pack's are not checked
+				strings.keySet().removeIf(key -> prefixes.stream().anyMatch(key::startsWith));
 				out.put(code, strings);
 			}
 		} catch (IOException e) {

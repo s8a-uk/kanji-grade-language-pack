@@ -50,7 +50,7 @@ The options screen in the kana-only language, grade 3 and grade 6:
 |---|---|
 | ![The seven languages in the language list](screenshots/language_list.png) | ![The pack in the resource pack list](screenshots/resource_packs.png) |
 
-Supported versions: Minecraft: Java Edition 26.1–26.3
+Supported versions: Minecraft: Java Edition 26.1–26.4
 
 ### How to use
 
@@ -64,6 +64,8 @@ Supported versions: Minecraft: Java Edition 26.1–26.3
 
 - Only the strings of Minecraft itself change. Other mods show their own strings in English unless they have files for
   these languages (`ja_kana.json`, `ja_g1.json` to `ja_g6.json`).
+- From Minecraft 26.4, the warnings about content from third-party servers and maps (custom options and custom
+  screens) cannot be replaced by a resource pack, so they are shown in English in these languages.
 - The readings come from a morphological analyzer and have been reviewed. Some wrong readings may remain.
 - Numbers stay as digits, so words whose reading depends on the number (1日 ついたち, 5日 いつか) get the reading
   that does not (にち).

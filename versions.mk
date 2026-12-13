@@ -3,12 +3,12 @@
 # file and passes the values on (to the Python CLI, to Gradle with -P).
 
 # The pack's own version (the name of the zip, GitHub Releases, Modrinth)
-PACK_VERSION := 0.2.5
+PACK_VERSION := 0.2.6
 
 # The client test (game_client_test/): the latest stable releases, for every Minecraft version
 # (https://fabricmc.net/develop); the Fabric API of each version is in minecraft_versions.toml
 FABRIC_LOADER_VERSION := 0.20.1
-FABRIC_LOOM_VERSION := 1.19.4
+FABRIC_LOOM_VERSION := 1.20.2
 
 # The font of the icon: Yuji Syuku (SIL OFL 1.1) at a fixed commit of github.com/google/fonts
 ICON_FONT_URL := https://raw.githubusercontent.com/google/fonts/807bf6c8eb6a18198f7944895bb8ec114ba5f381/ofl/yujisyuku/YujiSyuku-Regular.ttf
