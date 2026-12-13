@@ -102,7 +102,6 @@ make game-client-tests  # 作ったパックを、対応する版ごとの Minec
 | `make lock` | `pyproject.toml` を変えた後に `uv.lock` を作り直す |
 | `make gradle-verification-metadata` | Fabric や Gradle の版を変えた後に、Gradle の依存のハッシュを記録し直す |
 | `make pack-diff PREVIOUS=<zip> NEW=<zip>` | 2 つのパックで、言語ごとに違う文字列（`build/pack_diff.md`） |
-| `make github-settings` | GitHub のリポジトリの設定を当て直す（gh を使う） |
 
 ### 読みを直すには
 

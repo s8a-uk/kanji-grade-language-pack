@@ -185,9 +185,6 @@ https://fabricmc.net/develop）、その Java のイメージ（`docker/java<N>/
 
 ## GitHub の設定
 
-- リポジトリの設定は `.github/apply-repository-settings.sh` にあり、`make github-settings` で当てる。リポジトリを
-  作り直したときに実行する（何度実行してもよい）。ワークフローの形（リリースの起動、使うアクション、environment）を
-  変えたら、このスクリプトも合わせる
 - `main` へは PR で入れる。`build.yml` の「all checks passed」（テスト、ビルド、全部の版のゲームでのテスト）の成功と、
   PR が `main` の最新を含んでいることが要る（`main` が進んだら PR を更新して確かめ直す）。マージした後の `main` では
   確かめ直さない（リリースのときは `release.yml` が全部確かめる）
@@ -233,7 +230,7 @@ https://fabricmc.net/develop）、その Java のイメージ（`docker/java<N>/
   書き込みの権限が要るジョブ（リリース・Modrinth）では、ビルドのコードを動かさない。リリースと Modrinth は
   environment `release` で動く
 - `run:` の中に `${{ }}` を直接書かない（`env:` を通す）
-- 使うアクションを増やすときは、`.github/apply-repository-settings.sh` の許可にも足す（今は GitHub のアクションだけ）
+- 使うアクションを増やすときは、GitHub のリポジトリ設定（Actions の許可するアクション）にも足す（今は GitHub のアクションだけ）
 - ワークフローでダウンロードして動かすツール（`mdr`）は、版と SHA-256 で固定し、`sha256sum -c` で確かめてから動かす
 
 ## 落とし穴

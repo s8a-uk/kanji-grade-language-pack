@@ -33,7 +33,7 @@ ONLINE = $(call DOCKER_RUN_ONLINE,$(1)) $(IMAGE) $(CLI)
 # JAVA_VERSION.<version>, FABRIC_API_VERSION.<version>. A pack's zip is named after its Minecraft versions:
 # kanji-grade-ja-0.2.1+mc26.1-26.3.zip. Not read when the only goals need none of it (so they need no Docker)
 MINECRAFT_VERSIONS_MK := build/minecraft_versions.mk
-GOALS_WITHOUT_VERSIONS := clean image github-settings print-RELEASE_TAG print-PACK_VERSION
+GOALS_WITHOUT_VERSIONS := clean image print-RELEASE_TAG print-PACK_VERSION
 ifneq ($(MAKECMDGOALS),)
 ifeq ($(filter-out $(GOALS_WITHOUT_VERSIONS),$(MAKECMDGOALS)),)
 WITHOUT_VERSIONS := yes
@@ -67,7 +67,7 @@ LATEST_PACK_ZIP = $(PACK_ZIP.$(JA_JP_SHA1.$(LATEST_MINECRAFT_VERSION)))
 .PHONY: all image test annotate-readings show-string served-ja-jp-sha1 resource-pack-format java-version \
 	update-minecraft-versions ja-jp-changes pack-diff fetch-kanji-data pack-icon game-client-test-image game-client-test \
 	game-client-tests gradle-verification-metadata gradle-verification-metadata-of pack-groups minecraft-versions-json \
-	github-settings lock clean
+	lock clean
 .DELETE_ON_ERROR:
 
 # The packs: one zip in dist/ per ja_jp.json of minecraft_versions.toml
@@ -213,11 +213,6 @@ gradle-verification-metadata: $(PACK_ZIPS)
 gradle-verification-metadata-of: game-client-test-image
 	$(CHECK_MINECRAFT_VERSION)
 	$(call GRADLE,) --write-verification-metadata sha256 prodClientGameTest
-
-# The settings of the GitHub repository (Actions, security, the release environment, rulesets), applied again with gh
-# on the host: after making the repository again, and after making it public
-github-settings:
-	bash .github/apply-repository-settings.sh
 
 # uv.lock again from pyproject.toml (after a change of a version there)
 lock: $(IMAGE_STAMP)
