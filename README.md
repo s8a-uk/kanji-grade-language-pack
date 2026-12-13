@@ -122,7 +122,6 @@ The same input always gives the same zip, byte for byte.
 | `make lock` | Makes `uv.lock` again after a change of `pyproject.toml` |
 | `make gradle-verification-metadata` | Records the hashes of the Gradle dependencies again after a change of the Fabric or Gradle versions |
 | `make pack-diff PREVIOUS=<zip> NEW=<zip>` | The strings that differ between two packs, per language (`build/pack_diff.md`) |
-| `make github-settings` | Applies the settings of the GitHub repository again (with gh) |
 
 ### Fixing a reading
 
